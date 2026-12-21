@@ -1,28 +1,27 @@
-# 转笔动作库 · 素材许可
+# Pen Spinning Motion Library
 
 © 2026 二一的笔记@21makes.com
 
-本项目的原创素材采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。适用范围包括手、前臂、手绳和笔的模型，以及骨骼、蒙皮、材质、贴图、动画、点位、逐帧形变数据和预览作品。
+## Asset license
 
-## 你可以怎样使用
+The original assets in this library use the [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This covers the hand, forearm, bracelet and pen models, rig, skin weights, materials, textures, animation, motion data, point caches and previews.
 
-可以复制、分享、改编和商用。你可以把动作放进收费游戏、动画或角色，也可以免费或收费分发原素材和修改版。无需公开自己作品的源代码。
+You may copy, adapt and redistribute the assets, including in commercial projects. You may sell games, animations and characters that use them. You may also sell the original or modified assets on their own. You can keep your own project's source code private.
 
-## 分享时怎样署名
+## Giving credit
 
-分享素材或改编作品时，请以适合该媒介的方式注明作者，保留随附的版权和许可信息、免责说明及已有的修改记录，附上许可链接。若提供了原始素材链接，请在合理可行时保留。改过的地方请作说明。不要暗示作者为你的作品背书。
+When you share the assets or an adaptation, credit the creator in a way that fits the medium. Keep the supplied copyright and license notices, disclaimers and any existing notes about changes. Link to the license and, where practical, keep any supplied link to the original material. Describe your changes. Avoid implying that the creator endorses your project.
 
-未修改时可使用以下署名。
+For example, you can put this line in your game credits, project documentation or video description.
 
-> 《转笔动作库》© 2026 二一的笔记@21makes.com · CC BY 4.0
-> https://creativecommons.org/licenses/by/4.0/
+> Pen Spinning Motion Library © 2026 二一的笔记@21makes.com · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-如果换了角色并调整了速度，可在署名后加上「已适配新角色并调整动作速度」。
+If you adapted the motion, you could add “Retargeted to a new character and adjusted the timing.”
 
-## 许可原文
+## License terms
 
-请勿给他人行使本许可授予的权利增加额外的法律或技术限制。素材按现状提供。以上是使用说明，完整条款及免责声明见 [CC BY 4.0 法律文本](https://creativecommons.org/licenses/by/4.0/legalcode)。
+The assets are provided as is. You may not impose legal or technical restrictions that prevent others from exercising the rights the license grants. This page summarizes the terms. See the [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode) for the full license and disclaimer.
 
-## 代码另行许可
+## Code
 
-本项目自编的示例代码和工具脚本采用 [MIT 许可](LICENSE-CODE)。模型、动画和数据适用上面的 CC BY 4.0。第三方组件保留各自的许可。
+The project's original code examples and utility scripts use the [MIT License](LICENSE-CODE). The assets and motion data remain under CC BY 4.0. Third-party components retain their own licenses.

@@ -1,13 +1,13 @@
-[转笔动作库](../README.md) / 完整连招
+[Pen Spinning Motion Library](../README.md) / Full combo
 
-# 完整连招 · FullCombo
+# Full combo at normal speed
 
-![一只白色右手用蓝金转笔完成整套连招，原速约 14 秒](media/full-combo.webp)
+![A white right hand performs the entire 14-second pen spinning combo with a blue and gold pen](media/full-combo.webp)
 
-原速播放，全长 13.989 秒。先盯着蓝色的一端看一遍，再看手指什么时候松开、哪根手指接住。
+`FullCombo` lasts 13.989 seconds. Follow the blue tip on the first pass. On the next pass, watch which finger releases the pen and which one catches it.
 
-想逐帧看，可以下载完整包，打开 `Blender/PenSpinning.blend`，在时间轴上用左右方向键逐帧移动。近看指腹的形状时，选连招特写包。
+To step through the animation, open `Blender/PenSpinning.blend` from the full pack. Move the pointer over the Timeline and use the Left and Right Arrow keys. Choose the close-up pack to see how the fingers conform to the pen.
 
-[导入 GLB · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.0/PenSpinning-GLB.zip) · [完整包 · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.0/PenSpinning.zip) · [连招特写 · 1.79 GB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.0/CloseUp-FullCombo.zip)
+[Get the GLB · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip) · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Combo close-up · 1.79 GB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-FullCombo.zip)
 
-[看其他招式](../README.md#moves) · [播放和换模型](guide.md) · [署名与许可](../ASSET-LICENSE.md)
+[All moves](../README.md#moves) · [Playback and retargeting](guide.md) · [Credit and license](../ASSET-LICENSE.md)

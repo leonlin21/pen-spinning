@@ -1,14 +1,14 @@
-[转笔动作库](../README.md) / 动作数据
+[Pen Spinning Motion Library](../README.md) / Motion data
 
-# 读取手指和笔的动作
+# Read the hand and pen motion
 
-下载[完整包](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.0/PenSpinning.zip)，解压后打开 `Motion`。`skeleton.json` 列出骨骼名称、父子关系、静止姿势和 9 个动作的索引。每招有一张 CSV，第一行是列名，之后每行对应一个时刻。
+Extract the [full pack](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) and open `Motion`. The file `skeleton.json` lists the 30 joints, their parents and rest transforms, the order of 24 world points and an index of all nine clips. Each clip has a CSV with a header row followed by one pose per sample.
 
-想画笔尖轨迹、检查指尖距离或给 AI 读取动作，用世界坐标。想让自己的骨架动起来，用每个节点相对父节点的位置和旋转。
+Use world positions to plot the path of a pen tip, measure fingertip distances or prepare data for an AI model. To drive a rig, use the local position and rotation of each joint.
 
-## 先核对一支笔
+## Check the pen length
 
-用 Python 3.8 或更新版本，在解压出的 `PenSpinning` 目录运行下面的代码。只用标准库。它会读取「隔指循环」，检查笔的两端是否相距 22 厘米，笔心是否正好在中间。
+Run this example from the extracted `PenSpinning` folder with Python 3.8 or later. It uses only the standard library. It checks that the two ends of the pen remain 22 cm apart and that `Pen.R` stays at their midpoint throughout `SplitLoop`.
 
 ```python
 import csv
@@ -32,39 +32,48 @@ for row in rows:
 print(len(rows), round(float(rows[-1]["time_s"]), 3))
 ```
 
-应当看到 `57 0.375`，即 57 个采样时刻，时长约 0.375 秒。把 `SplitLoop.csv` 换成 `FullCombo.csv`，会看到 `2406 13.989`。
+You should see `57 0.375`, meaning 57 samples over roughly 0.375 seconds. Replace `SplitLoop.csv` with `FullCombo.csv` to check the full sequence. That should print `2406 13.989`.
 
-## 每一行的 287 列
+## Timing and coordinates
 
-| 列号 | 内容 | 例子 |
+- **Time.** `time_s` starts at zero and uses seconds. Sample intervals vary. For 60 fps, sample at 0, 1/60, 2/60 seconds and so on. Interpolate between the two rows that bracket each time.
+- **Position.** Values are in meters in a right-handed, Y-up glTF coordinate system. World coordinates use the clip's origin. To convert a point to Blender's coordinate system, map `(x, y, z)` to `(x, -z, y)`.
+- **Rotation.** Quaternion components are stored as `qx, qy, qz, qw`. Use linear interpolation for positions and shortest-path spherical interpolation (SLERP) for rotations. If consecutive quaternions have a negative dot product, negate all four components of the second one before interpolating.
+- **Loops.** The first and last poses match in `SplitLoop` and `PairLoop`. Use `time_s % duration_s` for looping playback.
+
+## CSV layout
+
+Each row has 287 columns. The first 73 give you the time and all world positions. Read through column 77 to get the pen's orientation too. Column numbers start at 1.
+
+| Columns | Values | Example |
 | --- | --- | --- |
-| 1 | 从零起算的时间，单位为秒 | `time_s` |
-| 2 到 64 | 手腕和五指共 21 个点的世界位置 | `IndexTip.R.world.x` |
-| 65 到 73 | 笔心、金端、蓝端的世界位置 | `CapA.world.y` |
-| 74 到 77 | 笔的世界旋转 | `Pen.R.world.qw` |
-| 78 到 287 | 30 个节点各自相对父节点的 3 个位置分量和 4 个旋转分量 | `Index2.R.local.qx` |
+| 1 | Time in seconds | `time_s` |
+| 2–64 | World positions of the wrist and 20 finger points | `IndexTip.R.world.x` |
+| 65–73 | World positions of the pen center, gold end and blue end | `CapA.world.y` |
+| 74–77 | World rotation of the pen | `Pen.R.world.qw` |
+| 78–287 | Local position and rotation for each of 30 joints, seven values per joint | `Index2.R.local.qx` |
 
-- **单位与方向**　位置用米，采用 glTF 右手坐标系，Y 轴向上。转到 Blender，位置从 `(x, y, z)` 变为 `(x, -z, y)`。
-- **播放速度**　采样间隔会变化。按 `time_s` 读取时间，以相邻两行插值。位置用线性插值，旋转用四元数最短路径球面插值。四元数的顺序是 `qx, qy, qz, qw`。
-- **循环**　`SplitLoop` 和 `PairLoop` 的起止姿势一致。用播放时间对 `duration_s` 取余，避免接缝处多等一帧。
+The hand points start with the wrist, followed by the thumb, index, middle, ring and little fingers. Each finger has four points, one at the base of each of its three segments and one at the fingertip.
 
-## 换到另一套骨骼
+## Drive a rig
 
-`joints` 中每个节点的 `parent` 指向上一级。`Root` 没有父节点。这里的 `local` 已经包含当前时刻的完整局部变换。如果骨架相同，从根开始，用父节点的世界变换乘上子节点的局部变换即可。重复叠加静止姿势会把手指转偏。
+Each `local` transform gives a joint's full position and rotation relative to its parent at that time. The component order is `x, y, z, qx, qy, qz, qw`. In `skeleton.json`, `parent` identifies the parent joint. `Root` has no parent.
 
-| 部位 | 节点 |
+For a matching rig, start at the root. Multiply each parent's world transform by its child's local transform to obtain the child's world transform. Applying the rest pose a second time will rotate the fingers out of place.
+
+| Part | Joints |
 | --- | --- |
-| 前臂和手腕 | `Forearm.R`、`Wrist.R` |
-| 拇指 | `Thumb1.R`、`Thumb2.R`、`Thumb3.R`、`ThumbTip.R` |
-| 食指 | `Index1.R`、`Index2.R`、`Index3.R`、`IndexTip.R` |
-| 中指 | `Middle1.R`、`Middle2.R`、`Middle3.R`、`MiddleTip.R` |
-| 无名指 | `Ring1.R`、`Ring2.R`、`Ring3.R`、`RingTip.R` |
-| 小指 | `Little1.R`、`Little2.R`、`Little3.R`、`LittleTip.R` |
-| 掌部辅助骨 | `Palm1.R` 到 `Palm4.R` |
-| 笔和两端 | `Pen.R`、`CapA`、`CapB` |
+| Forearm and wrist | `Forearm.R`, `Wrist.R` |
+| Thumb | `Thumb1.R`, `Thumb2.R`, `Thumb3.R`, `ThumbTip.R` |
+| Index finger | `Index1.R`, `Index2.R`, `Index3.R`, `IndexTip.R` |
+| Middle finger | `Middle1.R`, `Middle2.R`, `Middle3.R`, `MiddleTip.R` |
+| Ring finger | `Ring1.R`, `Ring2.R`, `Ring3.R`, `RingTip.R` |
+| Little finger | `Little1.R`, `Little2.R`, `Little3.R`, `LittleTip.R` |
+| Palm helpers | `Palm1.R` through `Palm4.R` |
+| Pen center and ends | `Pen.R`, `CapA`, `CapB` |
 
-换成骨长不同的角色时，先对齐静止姿势和各节转轴，保留角色自己的骨长。把手腕和指节相对于静止姿势的旋转变化转给目标骨骼。没有指尖骨时，用第三节的末端作指尖。
+For a different rig, align the rest poses and joint axes first. Preserve the target character's bone lengths and arm animation, then transfer the changes in wrist and finger rotation from the rest pose. If the target has no fingertip joint, use the end of the third segment.
 
-`Pen.R` 挂在 `Wrist.R` 下。把笔心的位置和旋转一起转给自己的笔，金端沿笔的局部正 Y 轴，蓝端沿负 Y 轴。最后慢放一次换握，检查指腹与笔杆是否还贴合。
+`Pen.R` is a child of `Wrist.R`. Transfer both position and rotation in wrist space. The gold end points along the pen's local +Y axis and the blue end along −Y. If the target hand is a different size, scale the pen length and the distance it travels relative to the wrist together. Play a grip change slowly and check that the finger pads stay in contact with the barrel.
 
-[回到使用指南](guide.md) · [动作数据许可](../ASSET-LICENSE.md) · [示例代码许可](../LICENSE-CODE)
+[Playback and retargeting](guide.md) · [Data license](../ASSET-LICENSE.md) · [Code license](../LICENSE-CODE)
