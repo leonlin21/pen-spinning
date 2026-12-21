@@ -1,30 +1,26 @@
 # Pen Spinning Motion Library
 
-A rigged right hand spins a pen through a 14-second combo. Play the whole sequence, pick one of six moves or use either loop as an idle animation.
+One 14-second combo, six individual moves and two loops. The models include a textured white right hand and forearm, a bracelet and a 22 cm blue and gold pen.
 
-**[Get the GLB · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip)** · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Choose a close-up](#moves) · [Watch at full speed](docs/combo.md)
+**[GLB pack · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip)** · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Blender close-ups](#moves) · [Full combo](docs/combo.md)
 
-[![A white hand spins a blue and gold pen between the fingers. Open the full combo at normal speed.](docs/media/split-loop.webp)](docs/combo.md)
+[![A white right hand spins a blue and gold pen between the fingers.](docs/media/split-loop.webp)](docs/combo.md)
 
-*Split-finger loop at ¼ speed. Follow the blue tip to see how the fingers make room for the next turn.*
+*Split-finger loop at ¼ speed*
 
-## Which pack should I use?
+## Files
 
-- **Add a spin to a game.** Import `PenSpinning.glb` from the GLB pack. Play `FullCombo` for the whole sequence or loop `PairLoop` for a continuous spin.
-- **Edit the motion or use your own character.** The full pack includes the GLB, a Blender file, a Godot scene, individual clips, separate hand and pen models, a skeleton map and CSV motion data.
-- **Render a close-up.** Download a separate Blender pack from the table below. It captures subtle changes in the shape of the fingertips as they press against the pen.
+- **GLB pack** — A single GLB file with the models, textures, 30-joint rig and all nine animations.
+- **Full pack** — The combined GLB, a Blender project, a Godot scene, nine individual GLB clips, separate hand and pen models, a skeleton map and nine CSV files.
+- **Blender close-ups** — Nine separate packs, each with one animated Blender file and its hand mesh cache.
 
-The white right hand has textured palm lines and detailed nails. The rig includes the forearm and a bracelet. The blue and gold pen is 22 cm long, with its origin at the center. You can use either model on its own.
-
-[Play in Blender or Godot](docs/guide.md) · [Use your own character](docs/guide.md#rig) · [Read the motion data](docs/motion.md)
+[File list](docs/guide.md) · [Motion data](docs/motion.md) · [Downloads and checksums](https://github.com/leonlin21/pen-spinning/releases/tag/v1.0.1)
 
 <a name="moves"></a>
 
-## Choose a clip
+## Animations
 
-Each download below contains one Blender close-up. For a rigged GLB of the same move, open the `Clips` folder in the full pack. Each file includes both the hand and the pen.
-
-| Move | Action ID | Length | Close-up |
+| Animation | Action ID | Duration | Close-up |
 | --- | --- | ---: | ---: |
 | Full combo | `FullCombo` | 13.989 s | [1.79 GB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-FullCombo.zip) |
 | Split-finger roll | `SplitRoll` | 0.868 s | [116.1 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-SplitRoll.zip) |
@@ -36,16 +32,4 @@ Each download below contains one Blender close-up. For a rigged GLB of the same 
 | Split-finger loop | `SplitLoop` | 0.375 s | [71.8 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-SplitLoop.zip) |
 | Two-finger loop | `PairLoop` | 0.292 s | [54.3 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-PairLoop.zip) |
 
-Extract each close-up into its own folder. Keep `Hand.pc2` next to its matching `.blend` file. Every clip has a different cache with the same filename.
-
-[All downloads and checksums](https://github.com/leonlin21/pen-spinning/releases/tag/v1.0.1) · [Verify a download](docs/guide.md#verify)
-
-## Credit and licenses
-
-The models, textures, rigs, animations, motion data and previews use [CC BY 4.0](ASSET-LICENSE.md). You may edit, use commercially and redistribute the assets, including selling original or modified copies. When sharing, credit the creator, keep the license notices and describe your changes.
-
-> Pen Spinning Motion Library © 2026 二一的笔记@21makes.com · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-You can add the line above to your game credits, project notes or video description. For example, if you changed the motion, add “Retargeted to a new character and adjusted the timing.”
-
-The code examples use the [MIT License](LICENSE-CODE). Keep the copyright and license notices when distributing copies or substantial portions of the code.
+© 2026 二一的笔记@21makes.com · [Assets · CC BY 4.0](ASSET-LICENSE.md) · [Code · MIT](LICENSE-CODE)
