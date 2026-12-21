@@ -8,6 +8,8 @@ One 14-second combo, six individual moves and two loops. The models include a te
 
 *Split-finger loop at ¼ speed*
 
+This motion library was created with Astra 6.3. The [video in this X post](https://x.com/eryidebiji/status/2134221634269847689) includes Codex Astra 6.3’s analysis of the pen spin.
+
 ## Files
 
 - **GLB pack** — A single GLB file with the models, textures, 30-joint rig and all nine animations.
