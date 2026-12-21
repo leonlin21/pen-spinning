@@ -2,11 +2,11 @@
 
 A rigged right hand spins a pen through a 14-second combo. Play the whole sequence, pick one of six moves or use either loop as an idle animation.
 
-**[Get the GLB · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip)** · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Choose a close-up](#moves) · [Slow-motion detail](docs/combo.md)
+**[Get the GLB · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip)** · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Choose a close-up](#moves) · [Watch at full speed](docs/combo.md)
 
-[![FullCombo at normal speed. A white right hand spins a blue and gold pen through the full 14-second sequence.](docs/media/full-combo.webp)](docs/media/full-combo.webp)
+[![A white hand spins a blue and gold pen between the fingers. Open the full combo at normal speed.](docs/media/split-loop.webp)](docs/combo.md)
 
-*`FullCombo` at normal speed. Follow the blue tip as the pen passes from finger to finger.*
+*Split-finger loop at ¼ speed. Follow the blue tip to see how the fingers make room for the next turn.*
 
 ## Which pack should I use?
 
