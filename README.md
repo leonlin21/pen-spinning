@@ -10,6 +10,15 @@ One 14-second combo, six individual moves and two loops. The models include a te
 
 This motion library was created with Astra 6.3. The [video in this X post](https://x.com/eryidebiji/status/2134221634269847689) includes Codex Astra 6.3’s analysis of the pen spin.
 
+## Four moves in slow motion
+
+<p align="center">
+  <a href="docs/media/split-roll.gif"><img src="docs/media/split-roll.gif" width="49%" alt="Split-finger roll at 0.4× speed. The pen spins between the index and ring fingers."></a>
+  <a href="docs/media/ring-pass.gif"><img src="docs/media/ring-pass.gif" width="49%" alt="Pinky pass at 0.4× speed. The pen crosses the ring finger as the little finger lets go."></a><br>
+  <a href="docs/media/index-around.gif"><img src="docs/media/index-around.gif" width="49%" alt="Index wrap at 0.4× speed. The pen circles the index finger."></a>
+  <a href="docs/media/end-grip.gif"><img src="docs/media/end-grip.gif" width="49%" alt="Shift to the end at 0.4× speed. The hand holds the gold end as the blue end swings around."></a>
+</p>
+
 ## Files
 
 - **GLB pack** — A single GLB file with the models, textures, 30-joint rig and all nine animations.
