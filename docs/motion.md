@@ -2,7 +2,7 @@
 
 # Motion data
 
-The `Motion` folder in the [full pack](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) contains `skeleton.json` and nine CSV files with a total of 3,720 timestamped poses.
+The `Motion` folder in the [full pack](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/PenSpinning.zip) contains `skeleton.json` and nine CSV files with a total of 3,720 timestamped poses.
 
 `skeleton.json` lists 30 joints, their parent relationships and rest transforms, 24 world-space points and nine animation records.
 
@@ -30,4 +30,4 @@ The `Motion` folder in the [full pack](https://github.com/leonlin21/pen-spinning
 
 Positions are in meters. The coordinate system is right-handed with Y up. Quaternion components are ordered `x, y, z, w`.
 
-[File list](guide.md) · [All animations](../README.md#moves) · [Asset license](../ASSET-LICENSE.md)
+[File list](guide.md) · [All animations](../README.md#moves) · [MITNC-1.0](../LICENSE)

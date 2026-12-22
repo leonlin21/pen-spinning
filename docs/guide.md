@@ -2,11 +2,11 @@
 
 # Pack contents
 
-## [GLB pack · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip)
+## [GLB pack · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/PenSpinning-GLB.zip)
 
 `PenSpinning.glb` contains the hand and pen models, textures, a 30-joint rig and nine animations.
 
-## [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip)
+## [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/PenSpinning.zip)
 
 | File or folder | Contents |
 | --- | --- |
@@ -24,4 +24,4 @@
 
 Each close-up pack contains a `.blend` file for one animation and a matching `Hand.pc2` mesh cache.
 
-[Motion data](motion.md) · [All animations](../README.md#moves) · [Downloads and checksums](https://github.com/leonlin21/pen-spinning/releases/tag/v1.0.1)
+[Motion data](motion.md) · [All animations](../README.md#moves) · [Downloads and checksums](https://github.com/leonlin21/pen-spinning/releases/tag/v1.0.2)

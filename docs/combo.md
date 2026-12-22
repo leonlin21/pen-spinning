@@ -6,6 +6,6 @@
 
 *`FullCombo` · 13.989 s · Normal speed*
 
-[GLB pack · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning-GLB.zip) · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/PenSpinning.zip) · [Blender close-up · 1.79 GB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.1/CloseUp-FullCombo.zip)
+[GLB pack · 12.5 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/PenSpinning-GLB.zip) · [Full pack · 160.2 MB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/PenSpinning.zip) · [Blender close-up · 1.79 GB](https://github.com/leonlin21/pen-spinning/releases/download/v1.0.2/CloseUp-FullCombo.zip)
 
 [All animations](../README.md#moves) · [File list](guide.md) · [Motion data](motion.md)
